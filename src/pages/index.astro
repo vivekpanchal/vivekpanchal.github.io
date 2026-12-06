@@ -157,7 +157,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
     <section class="section statement" id="approach" data-moment="word-highlight" aria-label="Approach">
       <div class="wrap">
         <p class="t-label">How I build</p>
-        <p class="mo-wh__text">I split an Android app into layers: screen, ViewModel, repository and data source. Each layer has one job and one set of tests, so a codebase stays <strong>easy to change</strong> as the team and the product grow.</p>
+        <p class="mo-wh__text" role="group">I split an Android app into layers: screen, ViewModel, repository and data source. Each layer has one job and one set of tests, so a codebase stays <strong>easy to change</strong> as the team and the product grow.</p>
       </div>
     </section>
 
@@ -262,7 +262,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
           </div>
           <div class="app__pane app__pane--open">
             {repos.map((r, i) => (
-              <article class="repo-open" role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} hidden={i !== 0}>
+              <div class="repo-open" role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} hidden={i !== 0}>
                 <p class="mono muted">{r.name} / README</p>
                 <p class="repo-open__title">{r.problem}</p>
                 <p class="repo-open__text">{r.approach}</p>
@@ -270,7 +270,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
                   {r.arch.map(([k, v]) => (<div><dt>{k}</dt><dd class="mono">{v}</dd></div>))}
                 </dl>
                 <a class="link" href={r.url} rel="noopener">Read the code on GitHub</a>
-              </article>
+              </div>
             ))}
           </div>
         </div>
