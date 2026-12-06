@@ -77,13 +77,20 @@ const words = [
       links.forEach(function (a) { a.classList.toggle('is-current', a === cur); if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
     /* the last linked section whose top has passed the screen's middle; before the first one, none */
+    /* read positions in the next frame, at most once a frame: never a forced layout inside the event */
+    var queued = false;
     var spy = function () {
-      var y = innerHeight * 0.45, cur = null;
-      links.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top <= y) cur = a; });
-      mark(cur);
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var y = innerHeight * 0.45, cur = null;
+        links.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top <= y) cur = a; });
+        mark(cur);
+      });
     };
     addEventListener('scroll', spy, { passive: true });
     addEventListener('resize', spy);
-    document.readyState === 'loading' ? addEventListener('DOMContentLoaded', spy) : spy();
+    addEventListener('load', spy);
   })();
 </script>
