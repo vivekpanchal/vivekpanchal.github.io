@@ -212,8 +212,14 @@ function putIcon(span, spec, color, fallbackText, base, onWide) {
     }
     // the file's own <svg>, cleaned, its ids made unique on the page
     const id = 'dgi' + (++uid);
-    let t = d.svg.replace(/<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->|<title>[\s\S]*?<\/title>|<script[\s\S]*?<\/script>/gi, '')
-      .replace(/\son[a-z]+="[^"]*"/gi, '')
+    // cleaned as a parsed document, not by pattern: no script, foreignObject or title, no on* handler, links only to its own #ids
+    const doc = new DOMParser().parseFromString(d.svg, 'image/svg+xml');
+    if (doc.documentElement.localName !== 'svg') return letter(span, fallbackText);
+    doc.querySelectorAll('script, foreignObject, title').forEach((n) => n.remove());
+    for (const el of doc.querySelectorAll('*')) for (const a of [...el.attributes]) {
+      if (/^on/i.test(a.name) || (/href$/i.test(a.name) && !a.value.trim().startsWith('#'))) el.removeAttribute(a.name);
+    }
+    let t = new XMLSerializer().serializeToString(doc.documentElement)
       .replace(/\sid="([^"]+)"/g, ` id="$1-${id}"`)
       .replace(/url\(#([^)]+)\)/g, `url(#$1-${id})`)
       .replace(/href="#([^"]+)"/g, `href="#$1-${id}"`);
