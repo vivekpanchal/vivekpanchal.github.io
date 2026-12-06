@@ -1,12 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import Site from '../../layouts/Site.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteClosing from '../../components/SiteClosing.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
@@ -16,6 +16,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { year: 'numeric', month:
 const minutes = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length / 200));
 // a cover named in the front matter shows only once its file is in public/
 const cover = post.data.heroImage && existsSync(`public${post.data.heroImage}`) ? post.data.heroImage : undefined;
+// a PNG cover's own size (bytes 16-24 of its header), so the page keeps its place while it loads
+const png = cover?.endsWith('.png') ? readFileSync(`public${cover}`) : undefined;
+const size = png ? { width: png.readUInt32BE(16), height: png.readUInt32BE(20) } : {};
 const url = new URL(`/blog/${post.id}/`, 'https://vivekpanchal.dev').href;
 ---
 
@@ -26,6 +29,8 @@ const url = new URL(`/blog/${post.id}/`, 'https://vivekpanchal.dev').href;
   type="article"
   canonical={`/blog/${post.id}/`}
   publishedDate={post.data.pubDate.toISOString()}
+  updatedDate={post.data.updatedDate?.toISOString()}
+  headline={post.data.title}
   tags={post.data.tags}
 >
   <SiteNav base="/" />
@@ -44,7 +49,7 @@ const url = new URL(`/blog/${post.id}/`, 'https://vivekpanchal.dev').href;
         </p>
       </header>
 
-      {cover && <img class="doc__hero" src={cover} alt="" />}
+      {cover && <img class="doc__hero" src={cover} alt="" {...size} fetchpriority="high" />}
 
       <div class="prose doc__measure">
         <Content />

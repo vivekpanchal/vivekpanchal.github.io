@@ -45,18 +45,17 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     </div>
   </main>
   <SiteClosing base="/" />
-</Site>
-
-<script is:inline>
-  (function () {
-    var btns = document.querySelectorAll('.tagbar__btn');
-    var items = document.querySelectorAll('.doc-list > li');
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        var t = b.dataset.tag;
-        items.forEach(function (li) { li.hidden = t !== 'all' && li.dataset.tags.split(',').indexOf(t) < 0; });
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.tagbar__btn');
+      var items = document.querySelectorAll('.doc-list > li');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          var t = b.dataset.tag;
+          items.forEach(function (li) { li.hidden = t !== 'all' && li.dataset.tags.split(',').indexOf(t) < 0; });
+        });
       });
-    });
-  })();
-</script>
+    })();
+  </script>
+</Site>

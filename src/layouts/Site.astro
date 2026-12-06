@@ -7,11 +7,24 @@ interface Props {
   type?: 'website' | 'article';
   canonical?: string;
   publishedDate?: string;
+  updatedDate?: string;
+  headline?: string;
   tags?: string[];
 }
-const { title, description, image = '/share.jpg', type = 'website', canonical, publishedDate, tags = [] } = Astro.props;
+const { title, description, image = '/share.jpg', type = 'website', canonical, publishedDate, updatedDate, headline, tags = [] } = Astro.props;
 const origin = 'https://vivekpanchal.dev';
 const imageUrl = image.startsWith('http') ? image : origin + image;
+const pageUrl = canonical ? origin + canonical : undefined;
+const isShare = image === '/share.jpg';
+// structured data, only facts the page itself states: Person on the home page, Article on a post
+const person = { '@type': 'Person', name: 'Vivek Panchal', url: origin + '/' };
+const jsonLd = type === 'article'
+  ? { '@context': 'https://schema.org', '@type': 'Article', headline: headline ?? title, description, image: imageUrl, url: pageUrl, datePublished: publishedDate, dateModified: updatedDate ?? publishedDate, author: person }
+  : canonical === '/'
+    ? { '@context': 'https://schema.org', ...person, image: 'https://avatars.githubusercontent.com/u/22134822?v=4', jobTitle: 'SDE-2, Android', worksFor: { '@type': 'Organization', name: 'Dario' },
+        address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
+        sameAs: ['https://github.com/vivekpanchal', 'https://linkedin.com/in/vivekpanchal-developer'] }
+    : null;
 // dark palette: the inverse, the cobalt lifted to read on black; the lit sky ground stays lit behind UI.
 // It applies with the system preference (no script needed) unless the visitor pinned light, or when they pinned dark.
 const darkTokens = `color-scheme: dark;
@@ -33,10 +46,20 @@ html[data-theme="dark"] { ${darkTokens} }
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Vivek Panchal" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={title} />
+    {isShare && <meta property="og:image:width" content="1200" />}
+    {isShare && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {publishedDate && <meta property="article:published_time" content={publishedDate} />}
     {tags.map((t) => <meta property="article:tag" content={t} />)}
     <link rel="alternate" type="application/rss+xml" title="Vivek Panchal: articles" href="/rss.xml" />
