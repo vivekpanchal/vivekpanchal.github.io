@@ -1,0 +1,107 @@
+---
+// One layout for every page: head, kit styles and scripts (taste-skill kit in /public/assets).
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  canonical?: string;
+  publishedDate?: string;
+  tags?: string[];
+}
+const { title, description, image = '/share.jpg', type = 'website', canonical, publishedDate, tags = [] } = Astro.props;
+const origin = 'https://vivekpanchal.dev';
+const imageUrl = image.startsWith('http') ? image : origin + image;
+// dark palette: the inverse, the cobalt lifted to read on black; the lit sky ground stays lit behind UI.
+// It applies with the system preference (no script needed) unless the visitor pinned light, or when they pinned dark.
+const darkTokens = `color-scheme: dark;
+  --p-bg: #0b0c0e; --p-surface: #16181b; --p-ink: #eef0f3; --p-muted: #959ba5;
+  --p-accent: #6b93ff; --p-accent-ink: #0b0c0e; --p-action: #6b93ff; --p-action-ink: #0b0c0e;
+  --p-inv-bg: #eef0f3; --p-inv-surface: #e2e5ea; --p-inv-ink: #0b0c0e; --p-inv-muted: #5d6470;
+  --p-inv-accent: #1f2de6; --p-inv-accent-ink: #ffffff; --p-inv-action: #0b0c0e; --p-inv-action-ink: #eef0f3;`;
+const themeCss = `:root { color-scheme: light dark; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { ${darkTokens} }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { ${darkTokens} } }`;
+---
+
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {publishedDate && <meta property="article:published_time" content={publishedDate} />}
+    {tags.map((t) => <meta property="article:tag" content={t} />)}
+    <link rel="alternate" type="application/rss+xml" title="Vivek Panchal: articles" href="/rss.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      /* before first paint: a pinned scheme only (no stored value = follow the system, done in CSS) */
+      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') { document.documentElement.dataset.theme = t; document.querySelector('meta[name="color-scheme"]').content = t; } } catch (e) {}
+    </script>
+    {canonical && <link rel="canonical" href={origin + canonical} />}
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      /* self-hosted (latin subsets of Google Fonts' variable files, OFL): no third-party request */
+      @font-face { font-family: "Epilogue"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/epilogue-latin.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrains-mono-latin.woff2) format("woff2"); }
+    </style>
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <style is:inline>
+      :root {
+        --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+        --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+        --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+        --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+        --font-display: "Epilogue", system-ui, sans-serif;
+        --font-text: "Epilogue", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 400;
+        --display-tracking: -0.035em;
+        --display-tracking-xl: -0.045em;
+        --ly-scale: 0.97;
+      }
+    </style>
+    <style is:inline set:html={themeCss}></style>
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="/site.css" />
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+    <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+  </head>
+  <body>
+    <slot />
+    <nav class="actionbar" aria-label="Quick actions">
+      <a class="btn btn--primary" href="mailto:vivekpanchal64@gmail.com">Email me</a>
+    </nav>
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
+    <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
+  </body>
+</html>

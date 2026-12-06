@@ -10,6 +10,7 @@ export default defineConfig({
   image: {
     domains: ['avatars.githubusercontent.com'],
   },
+  devToolbar: { enabled: false },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),

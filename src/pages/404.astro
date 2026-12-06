@@ -1,54 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Site from '../layouts/Site.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteClosing from '../components/SiteClosing.astro';
 ---
 
-<Layout title="404 — Page Not Found · Vivek Panchal" description="Page not found">
-  <div class="not-found">
-    <div class="container not-found-inner">
-      <p class="not-found-code">404</p>
-      <h1 class="not-found-title">Page not found</h1>
-      <p class="not-found-desc">Oops! The page you're looking for doesn't exist or has been moved.</p>
-      <a href="/" class="btn btn-primary">
-        <i class="fas fa-home" aria-hidden="true"></i> Go home
-      </a>
+<Site title="Page not found, Vivek Panchal" description="This page does not exist. Go back to the portfolio of Vivek Panchal, senior Android engineer.">
+  <SiteNav base="/" />
+  <main id="top" class="doc doc--short">
+    <div class="wrap">
+      <header class="doc__head">
+        <p class="mono doc-list__tags">404</p>
+        <h1>This page does not exist</h1>
+        <p class="t-lead doc__lede">The link may be old, or the article may have moved.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/">Open the portfolio</a>
+          <a class="btn btn--secondary" href="/blog/">Read the articles</a>
+        </div>
+      </header>
     </div>
-  </div>
-</Layout>
-
-
-<style>
-  .not-found {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .not-found-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .not-found-code {
-    font-family: var(--font-body);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    font-size: 8rem;
-    line-height: 1;
-    color: var(--color-primary);
-    opacity: 0.3;
-  }
-
-  .not-found-title {
-    font-size: 2rem;
-  }
-
-  .not-found-desc {
-    color: var(--text-muted);
-    max-width: 400px;
-    margin-bottom: 0.5rem;
-  }
-</style>
+  </main>
+  <SiteClosing base="/" />
+</Site>

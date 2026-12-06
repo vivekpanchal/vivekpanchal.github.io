@@ -1,23 +1,356 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Greeting from '../components/sections/Greeting.astro';
-import Skills from '../components/sections/Skills.astro';
-import Experience from '../components/sections/Experience.astro';
-import Projects from '../components/sections/Projects.astro';
-import Certifications from '../components/sections/Certifications.astro';
-import BlogsPreview from '../components/sections/BlogsPreview.astro';
-import Education from '../components/sections/Education.astro';
-import Contact from '../components/sections/Contact.astro';
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteClosing from '../components/SiteClosing.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
+
+const expertise = [
+  ['Android engineering', 'Android SDK, Jetpack, Coroutines and Flow, Room, Navigation, WorkManager, ExoPlayer'],
+  ['Languages', 'Kotlin, Java, Python, JavaScript, SQL'],
+  ['Architecture and design patterns', 'MVVM, Clean Architecture, SOLID, Repository pattern, Hilt and Dagger'],
+  ['Backend and APIs', 'REST APIs with Retrofit and OkHttp, Firebase, SQL, Python services'],
+  ['Testing and quality', 'JUnit, Mockito, Espresso, unit and instrumented tests'],
+  ['DevOps and CI/CD', 'Git, GitHub, Gradle builds, CI/CD pipelines'],
+  ['Tools and platforms', 'Android Studio, Firebase, Google Cloud, IBM Watson, Jira'],
+];
+
+const jobs = [
+  { period: 'Nov 2024 – now', place: 'New Delhi', role: 'SDE-2, Android', co: 'Dario', text: 'Leads Android work on a digital health platform: new features, performance fixes and delivery with product and backend teams.', tags: 'Kotlin · MVVM · Clean Architecture · Hilt · Jetpack' },
+  { period: 'Jun 2023 – Nov 2024', place: 'Bangalore', role: 'SDE-2, Android', co: 'Trustt', text: 'Led feature work and app architecture, mentored junior engineers and moved the codebase to Coroutines and current Jetpack components.', tags: 'Kotlin · Coroutines · Jetpack · Algorithms' },
+  { period: 'Jun 2022 – May 2023', place: 'Bangalore', role: 'SDE, Android', co: 'Trustt', text: 'Built core product features: complex UI flows, REST API integrations and performance work across the codebase.', tags: 'Kotlin · MVVM · REST APIs · Algorithms' },
+  { period: 'Jul 2020 – Feb 2022', place: 'Delhi', role: 'Senior Android Developer', co: 'StudyIQ Education', text: 'Worked on the StudyIQ app, used by millions of students: live streaming, offline downloads and performance-critical features.', tags: 'ExoPlayer · Live streaming · Room · Android' },
+  { period: 'Aug 2019 – Apr 2020', place: 'Delhi', role: 'Senior Android Developer', co: 'Broad Strokes Ventures', text: 'Built Android apps end to end: architecture decisions, SDK integrations and production-ready features.', tags: 'Android SDK · Java' },
+  { period: 'Jul 2018 – Aug 2019', place: 'Gurugram', role: 'Android Developer', co: 'Stackfusion', text: 'First Android role: shipped apps through the full mobile lifecycle on Java and REST APIs.', tags: 'Android · Java · REST APIs' },
+];
+
+/* one row per company, its roles newest first (Trustt: SDE, then SDE-2) */
+const companies = jobs.reduce((out: { co: string; place: string; roles: typeof jobs }[], j) => {
+  const last = out[out.length - 1];
+  if (last && last.co === j.co) last.roles.push(j); else out.push({ co: j.co, place: j.place, roles: [j] });
+  return out;
+}, []);
+
+const stackIcons: Record<string, [string, string][]> = {
+  'Dario': [['kotlin', 'Kotlin'], ['android', 'Android']],
+  'Trustt': [['kotlin', 'Kotlin'], ['android', 'Android']],
+  'StudyIQ Education': [['android', 'Android'], ['firebase', 'Firebase']],
+  'Broad Strokes Ventures': [['java', 'Java'], ['android', 'Android']],
+  'Stackfusion': [['java', 'Java'], ['android', 'Android']],
+};
+
+const yr = (y: number, m: number) => y + (m - 1) / 12;
+const span = [2018, 2027];
+const pct = (v: number) => ((v - span[0]) / (span[1] - span[0])) * 100;
+const stints = [
+  { co: 'Dario', role: 'SDE-2', from: yr(2024, 11), to: yr(2026, 12), now: true },
+  { co: 'Trustt', role: 'SDE-2', from: yr(2023, 6), to: yr(2024, 11) },
+  { co: 'Trustt', role: 'SDE', from: yr(2022, 6), to: yr(2023, 6) },
+  { co: 'StudyIQ', role: 'Senior developer', from: yr(2020, 7), to: yr(2022, 3) },
+  { co: 'Broad Strokes', role: 'Senior developer', from: yr(2019, 8), to: yr(2020, 5) },
+  { co: 'Stackfusion', role: 'Developer', from: yr(2018, 7), to: yr(2019, 9) },
+];
+const years = Array.from({ length: span[1] - span[0] }, (_, i) => span[0] + i);
+
+const repos = [
+  {
+    id: 'githubtrending', name: 'GithubTrending', lang: 'Java', color: '#b07219', stars: 2, forks: 1, url: 'https://github.com/vivekpanchal/GithubTrending',
+    problem: 'Browse the trending GitHub repositories from an Android app.',
+    approach: 'MVVM keeps the screens thin. Dagger2 supplies the dependencies and RxJava streams data from the API to the view.',
+    arch: [['Pattern', 'MVVM'], ['Injection', 'Dagger2'], ['Async', 'RxJava']],
+  },
+  {
+    id: 'moviemania', name: 'MovieMania', lang: 'Kotlin', color: '#A97BFF', stars: 3, forks: 2, url: 'https://github.com/vivekpanchal/MovieMania',
+    problem: 'Browse trending movies with ratings, details and cast.',
+    approach: 'A Kotlin app on MVVM. Retrofit reads TheMovieDB API and the screens follow Material Design.',
+    arch: [['Pattern', 'MVVM'], ['Network', 'Retrofit'], ['Source', 'TheMovieDB API']],
+  },
+  {
+    id: 'watbot', name: 'watbot', lang: 'Java', color: '#b07219', stars: 2, forks: 0, url: 'https://github.com/vivekpanchal/watbot',
+    problem: 'Talk to a chatbot by voice on Android.',
+    approach: 'Speech-to-Text turns speech into text, Watson Conversation writes the reply and Text-to-Speech reads it out. It was my final-year project.',
+    arch: [['Input', 'Speech-to-Text'], ['Dialogue', 'Watson Conversation'], ['Output', 'Text-to-Speech']],
+  },
+  {
+    id: 'newshub', name: 'NewsHUB', lang: 'Java', color: '#b07219', stars: 2, forks: 0, url: 'https://github.com/vivekpanchal/NewsHUB',
+    problem: 'Read the latest news from several sources, also offline.',
+    approach: 'Retrofit fetches the articles, Room stores them for offline reading and a RecyclerView lists them.',
+    arch: [['Network', 'Retrofit'], ['Storage', 'Room'], ['List', 'RecyclerView']],
+  },
+];
+
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 ---
 
-<Layout>
-  <Greeting />
-  <Experience />
-  <Projects />
-  <Skills />
-  <Certifications />
-  <BlogsPreview />
-  <Education />
-  <Contact />
-</Layout>
+<Site
+  title="Vivek Panchal: senior Android engineer in New Delhi"
+  description="Portfolio of Vivek Panchal, an Android engineer with eight years in Kotlin and Java, now SDE-2 at Dario. Experience, projects and articles."
+  canonical="/"
+>
+  <!-- type: software. deal: hero split (--has ui), nav nav-centre, close close-word, footer footer-columns, rhythm space,
+       buttons tonal, mark ring, palette cool-grey-cobalt, type epilogue, radius sharp.
+       moment: word-highlight in #approach. -->
+  <SiteNav />
 
+  <main id="top">
+    <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text grid hero__grid">
+          <div class="hero__text span-7">
+            <p class="hero__kicker hero__who"><img class="hero__face" src="https://avatars.githubusercontent.com/u/22134822?v=4&s=112" alt="Vivek Panchal" width="56" height="56" /><span><span class="dot" aria-hidden="true"></span>SDE-2 at Dario since November 2024</span></p>
+            <h1 id="hero-h">Senior Android engineer in New Delhi</h1>
+            <p class="hero__lead">I build Android apps in Kotlin with MVVM and Clean Architecture. Eight years of shipped mobile products, from a health platform to an education app.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#projects">See my work<Fragment set:html={arrow} /></a>
+              <a class="btn btn--secondary" href="#contact">Contact me</a>
+            </div>
+            <p class="hero__elsewhere">Code on <a class="link" href="https://github.com/vivekpanchal" rel="me noopener">GitHub</a>, career on <a class="link" href="https://linkedin.com/in/vivekpanchal-developer" rel="me noopener">LinkedIn</a>.</p>
+          </div>
+          <div class="hero__media hero__code span-5 start-8" role="img" aria-label="Two Kotlin files: a FeedViewModel that exposes the feed, and the FeedRepo it reads from">
+            <div class="stage">
+              <div class="at-corner fit code-a" style="--fit-max: 520px; --ax: 32px; --ay: 32px; --ay-sm: 16px">
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">KT</i>FeedViewModel.kt</span>
+                    <span class="ui-code__tab"><i class="ui-code__lang">KT</i>FeedRepo.kt</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">class</span> <span class="f">FeedViewModel</span>(</span>
+<span class="ui-code__ln" data-n="2">  <span class="k">private val</span> repo: <span class="f">FeedRepo</span></span>
+<span class="ui-code__ln" data-n="3">) : <span class="f">ViewModel</span>() &#123;</span>
+<span class="ui-code__ln" data-n="4">  <span class="k">val</span> feed = repo.feed</span>
+<span class="ui-code__ln" data-n="5">    .<span class="f">asLiveData</span>()</span>
+<span class="ui-code__ln" data-n="6"></span>
+<span class="ui-code__ln is-mark" data-n="7">  <span class="k">fun</span> <span class="f">refresh</span>() =</span>
+<span class="ui-code__ln" data-n="8">    viewModelScope.<span class="f">launch</span> &#123;</span>
+<span class="ui-code__ln" data-n="9">      repo.<span class="f">refresh</span>()</span>
+<span class="ui-code__ln" data-n="10">    &#125;</span>
+<span class="ui-code__ln" data-n="11">&#125;</span></code></pre>
+                </div>
+              </div>
+              <div class="at-corner fit code-b" style="--fit-max: 520px; --ax: 32px; --ay: 372px; --ay-sm: 280px">
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab"><i class="ui-code__lang">KT</i>FeedViewModel.kt</span>
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">KT</i>FeedRepo.kt</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">class</span> <span class="f">FeedRepo</span>(</span>
+<span class="ui-code__ln" data-n="2">  <span class="k">private val</span> api: <span class="f">FeedApi</span>,</span>
+<span class="ui-code__ln" data-n="3">  <span class="k">private val</span> dao: <span class="f">FeedDao</span></span>
+<span class="ui-code__ln" data-n="4">) &#123;</span>
+<span class="ui-code__ln" data-n="5">  <span class="k">val</span> feed = dao.<span class="f">observe</span>()</span>
+<span class="ui-code__ln" data-n="6"></span>
+<span class="ui-code__ln is-mark" data-n="7">  <span class="k">suspend fun</span> <span class="f">refresh</span>() &#123;</span>
+<span class="ui-code__ln" data-n="8">    dao.<span class="f">save</span>(api.<span class="f">fetch</span>())</span>
+<span class="ui-code__ln" data-n="9">  &#125;</span>
+<span class="ui-code__ln" data-n="10">&#125;</span></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section statement" id="approach" data-moment="word-highlight" aria-label="Approach">
+      <div class="wrap">
+        <p class="t-label">How I build</p>
+        <p class="mo-wh__text">I split an Android app into layers: screen, ViewModel, repository and data source. Each layer has one job and one set of tests, so a codebase stays <strong>easy to change</strong> as the team and the product grow.</p>
+      </div>
+    </section>
+
+    <section class="section" id="expertise" tabindex="-1" aria-labelledby="expertise-h">
+      <div class="wrap grid grid--top">
+        <div class="span-7">
+          <div class="section-head">
+            <h2 id="expertise-h">Seven areas of Android engineering. <span class="muted">Kotlin first.</span></h2>
+          </div>
+          <ul class="rows rows--cols">
+            {expertise.map(([name, tools]) => (
+              <li><span class="rows__name">{name}</span><p>{tools}</p></li>
+            ))}
+          </ul>
+        </div>
+        <div class="span-5 start-8 expertise__visual">
+          <div class="panel">
+            <div class="dg" data-diagram>
+              <script type="application/json" set:html={JSON.stringify({
+                layout: 'hub',
+                alt: 'An Android app at the centre, connected to Kotlin, Android Studio, Firebase, Gradle, GitHub and Google Cloud.',
+                center: { label: 'Android app', icon: 'android' },
+                spokes: [
+                  { label: 'Kotlin', icon: 'kotlin' },
+                  { label: 'Firebase', icon: 'firebase' },
+                  { label: 'Gradle', icon: 'gradle' },
+                  { label: 'GitHub', icon: 'github' },
+                  { label: 'Google Cloud', icon: 'google-cloud' },
+                  { label: 'Jira', icon: 'jira' },
+                ],
+              })}></script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" tabindex="-1" aria-labelledby="experience-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="experience-h">Eight years of Android, from developer to SDE-2.</h2>
+        </div>
+        <div class="gantt ui ui-gantt" role="img" aria-label="Career timeline from July 2018 to now: Stackfusion, Broad Strokes, StudyIQ, Trustt as SDE and SDE-2, and Dario as SDE-2.">
+          <div class="gantt__grid">
+            {years.map((y) => <span class="gantt__year mono" style={`left:${pct(y)}%`}>{y}</span>)}
+          </div>
+          {stints.map((r) => (
+            <div class="gantt__row">
+              <p class="gantt__who"><strong>{r.co}</strong><span>{r.role}</span></p>
+              <div class="gantt__track"><span class={`gantt__bar${r.now ? ' gantt__bar--now' : ''}`} style={`left:${pct(r.from)}%;width:${pct(r.to) - pct(r.from)}%`}></span></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roles" aria-labelledby="roles-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="roles-h">Android roles at Dario, Trustt and StudyIQ. <span class="muted">What I built in each.</span></h2>
+        </div>
+        <ol class="ledger grid">
+          {companies.map((g) => (
+            <li class="co">
+              <div class="co__head">
+                <p class="co__name">{g.co}</p>
+                <p class="muted">{g.place}</p>
+                <span class="job__icons">{stackIcons[g.co].map(([f, a]) => <img data-icon={f} src={`/assets/icons/${f}.svg`} alt={a} width="20" height="20" loading="lazy" />)}</span>
+              </div>
+              <ol class="co__roles">
+                {g.roles.map((j) => (
+                  <li class={`role${j.period.endsWith('now') ? ' is-now' : ''}`}>
+                    <div class="role__top"><h3>{j.role}<span class="sr-only">, {j.co}</span></h3><span class="mono muted">{j.period}</span></div>
+                    <p>{j.text}</p>
+                    <p class="job__tags mono">{j.tags.replaceAll(' · ', '\u00a0· ')}</p>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="projects" tabindex="-1" aria-labelledby="projects-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-h">Open-source Android apps. <span class="muted">Each one on GitHub.</span></h2>
+        </div>
+        <div class="app ui ui-app" data-ui-pause-host>
+          <div class="app__pane app__pane--list">
+            <div class="repo-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">github.com/vivekpanchal</span></div>
+            <div class="repo-list" role="tablist" aria-label="Repositories">
+              {repos.map((r, i) => (
+                <button class="repo" role="tab" id={`tab-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`panel-${r.id}`}>
+                  <span class="repo__name">{r.name}</span>
+                  <span class="repo__meta"><i class="repo__dot" style={`background:${r.color}`}></i>{r.lang}<span>{r.stars} stars</span><span>{r.forks} forks</span></span>
+                </button>
+              ))}
+            </div>
+            <a class="link repo-all" href="https://github.com/vivekpanchal?tab=repositories" rel="noopener">See every repository on GitHub</a>
+          </div>
+          <div class="app__pane app__pane--open">
+            {repos.map((r, i) => (
+              <article class="repo-open" role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} hidden={i !== 0}>
+                <p class="mono muted">{r.name} / README</p>
+                <p class="repo-open__title">{r.problem}</p>
+                <p class="repo-open__text">{r.approach}</p>
+                <dl class="repo-open__arch">
+                  {r.arch.map(([k, v]) => (<div><dt>{k}</dt><dd class="mono">{v}</dd></div>))}
+                </dl>
+                <a class="link" href={r.url} rel="noopener">Read the code on GitHub</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="writing" tabindex="-1" aria-labelledby="writing-h">
+      <div class="wrap grid grid--top">
+        <div class="span-7">
+          <div class="section-head">
+            <h2 id="writing-h">Articles on Android architecture, Kotlin and my career.</h2>
+          </div>
+          <ul class="rows rows--stack posts">
+            {posts.map((p) => (
+              <li>
+                <a class="posts__link" href={`/blog/${p.id}/`}>
+                  <span class="rows__name">{p.data.title}</span>
+                  <p>{p.data.tags.slice(0, 3).join(' · ')}</p>
+                  <span class="rows__value mono">{fmt(p.data.pubDate)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="link posts__all" href="/blog/">Read all articles</a>
+        </div>
+        <div class="span-5 start-8 writing__visual">
+          <div class="panel">
+            <div class="stage stage--fade-b">
+              <div class="at-corner fit" style="--fit-max: 520px; --ax: 32px; --ay: 32px; --ay-sm: 16px">
+                <div class="ui ui-doc" data-ui="doc">
+                  <article class="ui-doc__page">
+                    <div class="ui-doc__label">Android MVVM Architecture: A Practical Guide</div>
+                    <div class="ui-doc__title">Why architecture matters</div>
+                    <div class="ui-doc__text">I put everything in Activity and Fragment classes at first. It worked, until it did not: <mark class="ui-doc__mark is-on">untestable code</mark> and state lost on rotation were constant pain.</div>
+                    <div class="ui-doc__text">MVVM with Android Jetpack fixes all three. The guide covers ViewModel, LiveData, the Repository pattern and Hilt.</div>
+                    <div class="ui-doc__text">Each layer gets one job, and each job gets its own tests.</div>
+                  </article>
+                  <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                    <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Published</span></div>
+                    <div class="ui-doc__msg" data-doc-msg>June 2023, six topics: Android, MVVM, Kotlin, Hilt, LiveData.</div>
+                    <div class="ui-doc__where" data-doc-where>vivekpanchal.dev/blog</div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" tabindex="-1" aria-labelledby="education-h">
+      <div class="wrap grid grid--top">
+        <div class="span-7">
+          <div class="section-head">
+            <h2 id="education-h">B.Tech in computer science. <span class="muted">Google and IBM certifications.</span></h2>
+          </div>
+          <ul class="rows rows--stack">
+            <li><span class="rows__name">B.Tech, Computer Science and Engineering</span><p>Maharshi Dayanand University, Rohtak. Final-year project: an IBM Watson chatbot.</p><span class="rows__value mono">2013 – 2017</span></li>
+            <li><span class="rows__name">Senior Secondary, Science</span><p>Delhi Public School, New Delhi.</p><span class="rows__value mono">2013</span></li>
+          </ul>
+        </div>
+        <div class="span-5 start-8 edu__visual">
+          <div class="panel">
+            <div class="stage">
+              <div class="at-corner fit" style="--fit-max: 520px; --ax: 32px; --ay: 32px; --ay-sm: 16px">
+                <div class="ui ui-files" data-ui="files">
+                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>3 certifications</span></div>
+                  <ul class="ui-files__grid">
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="google-icon" src="/assets/icons/google-icon.svg" alt="" width="32" height="32" loading="lazy" /></span><span class="ui-file__name">India Challenge</span><span class="ui-file__kind">Google, 2018</span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="udacity-icon" src="/assets/icons/udacity-icon.svg" alt="" width="32" height="32" loading="lazy" /></span><span class="ui-file__name">Nanodegree</span><span class="ui-file__kind">Udacity, 2018</span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="ui:award" src="/assets/icons/ui-award.svg" alt="" width="32" height="32" loading="lazy" /></span><span class="ui-file__name">Watson Developer</span><span class="ui-file__kind">IBM, 2017</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteClosing />
+</Site>

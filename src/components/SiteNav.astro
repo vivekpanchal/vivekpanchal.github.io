@@ -1,0 +1,89 @@
+---
+// nav-centre: logo left, five words centred, one button right. `base` is '' on the home page, '/' elsewhere.
+const { base = '' } = Astro.props;
+const words = [
+  ['expertise', 'Expertise'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['writing', 'Writing'],
+  ['education', 'Education'],
+];
+---
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href={base ? '/' : '#top'}><span class="mark" data-mark="ring" aria-hidden="true"></span>Vivek Panchal</a>
+    <nav class="nav__links" aria-label="Main" data-scrollspy={base ? undefined : ""}>
+      {words.map(([id, label]) => <div class="nav__item"><a class="nav__link" href={`${base}#${id}`}>{label}</a></div>)}
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-switch" type="button" data-theme-switch>
+        <span class="sr-only theme-switch__to-dark">Switch to dark theme</span><span class="sr-only theme-switch__to-light">Switch to light theme</span>
+        <svg class="theme-switch__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg>
+        <svg class="theme-switch__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z"/></svg>
+      </button>
+      <a class="btn btn--primary" href="mailto:vivekpanchal64@gmail.com">Email me</a>
+    </div>
+    <button class="theme-switch theme-switch--bar" type="button" data-theme-switch>
+        <span class="sr-only theme-switch__to-dark">Switch to dark theme</span><span class="sr-only theme-switch__to-light">Switch to light theme</span>
+        <svg class="theme-switch__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg>
+        <svg class="theme-switch__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z"/></svg>
+    </button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</header>
+
+<script is:inline>
+  /* two states (modern-web-guidance dark-mode-toggle): follow the system, or the opposite of it, pinned.
+     A click picks the opposite of what is shown; picking the system's own scheme clears the pin. */
+  (function () {
+    var h = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    var shown = function () { return h.dataset.theme || (mq.matches ? 'dark' : 'light'); };
+    var apply = function (t) {
+      if (t) h.dataset.theme = t; else delete h.dataset.theme;
+      document.querySelector('meta[name="color-scheme"]').content = t || 'light dark';
+      h.dataset.tone = shown();
+      // the browser bar: both theme-color metas take the pinned ground, or their own again
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+        m.content = t ? (t === 'dark' ? '#0b0c0e' : '#eef0f3') : (m.media.indexOf('dark') > -1 ? '#0b0c0e' : '#eef0f3');
+      });
+    };
+    apply(h.dataset.theme || null);
+    document.querySelectorAll('[data-theme-switch]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var target = shown() === 'dark' ? 'light' : 'dark';
+        var system = mq.matches ? 'dark' : 'light';
+        try { target === system ? localStorage.removeItem('theme') : localStorage.setItem('theme', target); } catch (e) {}
+        apply(target === system ? null : target);
+      });
+    });
+    addEventListener('storage', function (e) { if (e.key === 'theme') apply(e.newValue === 'dark' || e.newValue === 'light' ? e.newValue : null); });
+    mq.addEventListener('change', function () { h.dataset.tone = shown(); });
+  })();
+</script>
+
+<script is:inline>
+  /* scrollspy (modern-web-guidance's fallback path): the home page's nav marks the section crossing a thin band
+     at the middle of the screen; one scroll handler sets the look and aria-current together. (Native
+     scroll-target-group was tried: Chrome's :target-current and scrollend fell out of step.) */
+  (function () {
+    var nav = document.querySelector('[data-scrollspy]');
+    if (!nav) return;
+    var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var mark = function (cur) {
+      links.forEach(function (a) { a.classList.toggle('is-current', a === cur); if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    /* the last linked section whose top has passed the screen's middle; before the first one, none */
+    var spy = function () {
+      var y = innerHeight * 0.45, cur = null;
+      links.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top <= y) cur = a; });
+      mark(cur);
+    };
+    addEventListener('scroll', spy, { passive: true });
+    addEventListener('resize', spy);
+    document.readyState === 'loading' ? addEventListener('DOMContentLoaded', spy) : spy();
+  })();
+</script>
