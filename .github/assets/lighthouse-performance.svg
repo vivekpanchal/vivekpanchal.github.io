@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="180" viewBox="0 0 160 180" role="img" aria-label="Performance: 93">
+  <circle cx="80" cy="72" r="52" fill="#0cce6b26"/>
+  <circle cx="80" cy="72" r="52" fill="none" stroke="#0cce6b" stroke-width="8" stroke-linecap="round" stroke-dasharray="303.85 326.73" transform="rotate(-90 80 72)"/>
+  <text x="80" y="72" dy="0.35em" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="600" fill="#0cce6b">93</text>
+  <text x="80" y="160" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#8b949e">Performance</text>
+</svg>

@@ -2,48 +2,96 @@
 
 # vivekpanchal.dev
 
-**Portfolio of Vivek Panchal: Senior Android Engineer, SDE-2 at Dario, eight years shipping Kotlin and Java apps.**
+### Senior Android Engineer · SDE-2 at Dario · eight years shipping Kotlin and Java apps
 
-[![Deploy](https://github.com/vivekpanchal/vivekpanchal.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/vivekpanchal/vivekpanchal.github.io/actions/workflows/deploy.yml)
-[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-![Lighthouse Performance](https://img.shields.io/badge/Performance-93--100-3ddc84)
-![Lighthouse Accessibility](https://img.shields.io/badge/Accessibility-100-3ddc84)
-![Lighthouse SEO](https://img.shields.io/badge/SEO-100-3ddc84)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/vivekpanchal/vivekpanchal.github.io/deploy.yml?branch=main&style=for-the-badge&label=deploy&logo=githubactions&logoColor=white)](https://github.com/vivekpanchal/vivekpanchal.github.io/actions/workflows/deploy.yml)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-93--100-0cce6b?style=for-the-badge&logo=lighthouse&logoColor=white)](#-lighthouse)
+[![Pages](https://img.shields.io/badge/GitHub_Pages-live-222?style=for-the-badge&logo=github&logoColor=white)](https://vivekpanchal.dev)
 
-[**Live site →**](https://vivekpanchal.dev) · [Blog](https://vivekpanchal.dev/blog) · [Resume](https://drive.google.com/file/d/1LRgtobUcutRahsjbtUsRk1HcSNrNTEJn/view?usp=sharing) · [LinkedIn](https://www.linkedin.com/in/vivekpanchal-developer/)
+**[Live site](https://vivekpanchal.dev)** &nbsp;·&nbsp; [Blog](https://vivekpanchal.dev/blog) &nbsp;·&nbsp; [Resume](https://drive.google.com/file/d/1LRgtobUcutRahsjbtUsRk1HcSNrNTEJn/view?usp=sharing) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/vivekpanchal-developer/)
 
 <br />
 
-<img src=".github/assets/desktop-dark.png" alt="Desktop, dark theme: hero with headline, role, buttons and two Kotlin code windows" width="72%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-desktop-dark.png" />
+  <img src=".github/assets/hero-desktop-light.png" alt="Home page hero on desktop: headline, role line, buttons and two Kotlin code windows" width="74%" />
+</picture>
 &nbsp;
-<img src=".github/assets/mobile-light.png" alt="Mobile, light theme: hero with headline, buttons and a code window" width="22%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-mobile-dark.png" />
+  <img src=".github/assets/hero-mobile-light.png" alt="Home page hero on a phone: headline, buttons and a code window" width="21%" />
+</picture>
+
+<sub>The screenshots follow your GitHub theme. Switch between light and dark to see both.</sub>
 
 </div>
 
-## Highlights
+<br />
 
-- **Static by default.** Every page is plain `.astro` output. The interactive parts (theme switch, scrollspy, repository tabs, tag filter, diagram) are small scripts.
-- **One design system.** Tokens, grid, buttons, motion and UI fragments come from a design kit in `public/assets`, loaded as plain files; page styles live in `public/site.css`.
-- **Theme follows the OS.** A two-state switch pins the other theme in `localStorage`, set before first paint (no flash). Without JavaScript the theme still follows the system, in CSS.
-- **Real Android material.** Code windows in the hero, a career timeline chart, roles grouped by company, open-source repositories in a tabbed window, and a stack diagram with the tools' own icons.
-- **Smooth navigation.** Cross-document view transitions between pages, off under reduced motion.
-- **Accessible.** WCAG AA contrast in both themes, a skip link, 44px touch targets on phones, `aria-current` on the section in view, `aria-pressed` on filters.
-- **SEO.** JSON-LD (Person on the home page, Article on posts), Open Graph and Twitter cards, canonical URLs, sitemap and RSS.
-- **Self-hosted fonts.** Epilogue and JetBrains Mono latin subsets (about 66 KB together), no third-party requests on first paint.
+## ⚡ Lighthouse
 
-## Lighthouse
+<div align="center">
 
-Lighthouse 12.8, default settings (mobile uses simulated slow 4G and a 4× slower CPU).
+<img src=".github/assets/lighthouse-performance.svg" alt="Performance 93" width="110" />
+<img src=".github/assets/lighthouse-accessibility.svg" alt="Accessibility 100" width="110" />
+<img src=".github/assets/lighthouse-best-practices.svg" alt="Best Practices 100" width="110" />
+<img src=".github/assets/lighthouse-seo.svg" alt="SEO 100" width="110" />
 
-| Page | Performance (mobile / desktop) | Accessibility | Best Practices | SEO |
-|---|:-:|:-:|:-:|:-:|
-| Home | 93 / 99 | 100 | 100 | 100 |
-| Blog index | 99 / 100 | 100 | 100 | 100 |
-| Blog post | 99 / 100 | 100 | 100 | 100 |
+<sub>Home page, mobile, measured on the live site with Lighthouse 12.8</sub>
 
-Measured on the live site. Layout shift is 0 on every page, and total blocking time is under 100 ms on mobile. On mobile, the home page's LCP is held back by the hero's entrance animation (about 1.1 s), which Lighthouse's slow-device model stretches.
+| Page | Performance<br /><sub>mobile / desktop</sub> | Accessibility | Best Practices | SEO |
+|:--|:-:|:-:|:-:|:-:|
+| Home | **93** / **99** | 100 | 100 | 100 |
+| Blog index | **99** / **100** | 100 | 100 | 100 |
+| Blog post | **99** / **100** | 100 | 100 | 100 |
 
-## Tech stack
+</div>
+
+Layout shift is 0 on every page, and total blocking time stays under 100 ms on mobile. Mobile uses Lighthouse's simulated slow 4G and 4× slower CPU, which stretches the home hero's 1.1 s entrance animation. That is the only thing between it and 100.
+
+## 🧭 A quick tour
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/tour-expertise.png" alt="Expertise section: seven areas of Android engineering, each with its tools" /></td>
+    <td width="50%"><img src=".github/assets/tour-career.png" alt="Career section: timeline chart of eight years from Stackfusion to Dario" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Expertise</b><br /><sub>Seven areas, each with the real tools' icons</sub></td>
+    <td align="center"><b>Career</b><br /><sub>A timeline chart, then roles grouped by company</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src=".github/assets/tour-projects.png" alt="Projects section: open-source Android apps in a tabbed window" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Open source</b><br /><sub>Repositories in a tabbed window, each linked to GitHub</sub></td>
+  </tr>
+</table>
+
+## ✨ Highlights
+
+| | |
+|:-:|:--|
+| 🪶 | **Static by default.** Every page is plain `.astro` output. The interactive parts (theme switch, scrollspy, repository tabs, tag filter, diagram) are small scripts. |
+| 🎨 | **One design system.** Tokens, grid, buttons, motion and UI fragments come from a design kit in `public/assets`; page styles live in `public/site.css`. |
+| 🌗 | **Theme follows the OS.** A two-state switch pins the other theme in `localStorage` before first paint, so there is no flash. Without JavaScript, CSS still follows the system. |
+| 🤖 | **Real Android material.** Kotlin code windows, a career timeline chart, open-source repositories and a stack diagram with the tools' own icons. |
+| 🔀 | **Smooth navigation.** Cross-document view transitions between pages, turned off under reduced motion. |
+| ♿ | **Accessible.** WCAG AA contrast in both themes, a skip link, 44px touch targets on phones, `aria-current` on the section in view. |
+| 🔎 | **SEO.** JSON-LD (Person on the home page, Article on posts), Open Graph and Twitter cards, canonical URLs, sitemap and RSS. |
+| 🔤 | **Self-hosted fonts.** Epilogue and JetBrains Mono latin subsets (about 66 KB together), no third-party requests on first paint. |
+
+## 🛠 Tech stack
+
+<p>
+  <img src="https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/Markdown-000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/GitHub_Pages-222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" />
+</p>
 
 | | |
 |---|---|
@@ -53,7 +101,20 @@ Measured on the live site. Layout shift is 0 on every page, and total blocking t
 | Content | Markdown blog via Astro content collections (`glob()` loader) |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
-## Project structure
+## 🚀 Run locally
+
+Requires **Node 22.22+**.
+
+```bash
+npm ci
+npm run dev       # http://localhost:4321
+npm run build     # outputs to dist/
+npm run preview   # serve the production build
+```
+
+<details>
+<summary><b>📁 Project structure</b></summary>
+<br />
 
 ```text
 src/
@@ -70,18 +131,11 @@ public/
 └── images/blog/           # blog cover images
 ```
 
-## Run locally
+</details>
 
-Requires **Node 22.22+**.
-
-```bash
-npm ci
-npm run dev       # http://localhost:4321
-npm run build     # outputs to dist/
-npm run preview   # serve the production build
-```
-
-## Editing content
+<details>
+<summary><b>✏️ Editing content</b></summary>
+<br />
 
 | To change | Edit |
 |---|---|
@@ -94,10 +148,30 @@ npm run preview   # serve the production build
 | Colours (light and dark) | The `:root` block and `darkTokens` in `src/layouts/Site.astro` |
 | Page layout and spacing | `public/site.css` |
 
-## Deployment
+</details>
 
-Work goes to `dev` through pull requests, then `dev` is merged into `main`. Every push to `main` builds and deploys to GitHub Pages through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Pull requests into `main` run the same build as a check, without deploying.
+<details>
+<summary><b>🚢 Deployment</b></summary>
+<br />
 
-## Contact
+```text
+feature branch ──PR──▶ dev ──PR──▶ main ──▶ GitHub Pages
+```
 
-Open to senior Android roles and collaborations. Email: [vivekpanchal64@gmail.com](mailto:vivekpanchal64@gmail.com).
+Work goes to `dev` through pull requests, then `dev` is merged into `main`. Every push to `main` builds and deploys through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Pull requests into `main` run the same build as a check, without deploying.
+
+</details>
+
+<br />
+
+<div align="center">
+
+### 📬 Let's talk
+
+Open to senior Android roles and collaborations.
+
+<a href="mailto:vivekpanchal64@gmail.com"><img src="https://img.shields.io/badge/Email-vivekpanchal64%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://www.linkedin.com/in/vivekpanchal-developer/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://vivekpanchal.dev"><img src="https://img.shields.io/badge/Website-vivekpanchal.dev-0cce6b?style=for-the-badge&logo=android&logoColor=white" alt="Website" /></a>
+
+</div>
