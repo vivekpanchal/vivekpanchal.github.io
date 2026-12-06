@@ -6,7 +6,7 @@
 
 [![Deploy](https://github.com/vivekpanchal/vivekpanchal.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/vivekpanchal/vivekpanchal.github.io/actions/workflows/deploy.yml)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-![Lighthouse Performance](https://img.shields.io/badge/Performance-89--100-3ddc84)
+![Lighthouse Performance](https://img.shields.io/badge/Performance-93--100-3ddc84)
 ![Lighthouse Accessibility](https://img.shields.io/badge/Accessibility-100-3ddc84)
 ![Lighthouse SEO](https://img.shields.io/badge/SEO-100-3ddc84)
 
@@ -37,11 +37,11 @@ Lighthouse 12.8, default settings (mobile uses simulated slow 4G and a 4× slowe
 
 | Page | Performance (mobile / desktop) | Accessibility | Best Practices | SEO |
 |---|:-:|:-:|:-:|:-:|
-| Home | 89 / 100 | 100 | 100 | 100 |
+| Home | 93 / 99 | 100 | 100 | 100 |
 | Blog index | 99 / 100 | 100 | 100 | 100 |
 | Blog post | 99 / 100 | 100 | 100 | 100 |
 
-Blog pages were measured on the live site. The home page was measured on the production build, served locally, with the scrollspy fix in this change. Total blocking time is 0 ms and layout shift is 0 on every page. On mobile, the home page's LCP is held back by the hero's entrance animation (about 1.1 s), which Lighthouse's slow-device model stretches.
+Measured on the live site. Layout shift is 0 on every page, and total blocking time is under 100 ms on mobile. On mobile, the home page's LCP is held back by the hero's entrance animation (about 1.1 s), which Lighthouse's slow-device model stretches.
 
 ## Tech stack
 
