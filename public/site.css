@@ -1,0 +1,290 @@
+/* Page CSS for the portfolio: only what sits inside a visual or a list the kit lacks. */
+.mono { font-family: var(--font-mono); font-size: var(--t-small); letter-spacing: 0; font-feature-settings: "calt" 0; }
+
+/* hero: two code windows stacked in the lit frame */
+.hero__code { overflow: hidden; }
+.hero__code .stage { position: absolute; inset: 0; }
+.hero__code .ui-code { width: 100%; }
+
+/* statement */
+.statement .mo-wh__text { font-size: clamp(28px, 3.1vw, 44px); line-height: 1.22; letter-spacing: var(--display-tracking); max-width: 24em; margin-top: var(--s-5); }
+
+/* rows with a description under the name, a value at the right */
+.rows--stack > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); align-items: baseline; padding-block: var(--s-4); }
+.rows--stack > li > .rows__name { grid-column: 1; font-weight: 500; }
+.rows--stack > li > p { grid-column: 1; margin: var(--s-1) 0 0; color: var(--muted); font-size: var(--t-body); line-height: 1.5; }
+.rows--stack > li > .rows__value { grid-column: 2; grid-row: 1; }
+
+/* expertise visual */
+.expertise__visual .panel, .writing__visual .panel { --p-h: 560px; height: 560px; }
+.expertise__visual .dg { position: absolute; inset: 0; }
+
+/* experience */
+.gantt { position: relative; margin-top: var(--s-6); padding: var(--s-6) var(--s-6) var(--s-8); background: var(--u-bg, #fff); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--s-3); }
+.gantt__grid { position: absolute; inset: var(--s-6) var(--s-6) var(--s-8) calc(var(--s-6) + 220px + var(--s-5)); pointer-events: none; }
+.gantt__year { position: absolute; top: 0; bottom: calc(-1 * var(--s-6)); border-left: 1px solid var(--line); padding-left: var(--s-2); display: flex; align-items: flex-end; color: var(--muted); }
+.gantt__row { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: var(--s-5); align-items: center; position: relative; }
+.gantt__who { margin: 0; display: grid; line-height: 1.3; }
+.gantt__who strong { font-weight: 500; }
+.gantt__who span { color: var(--muted); font-size: var(--t-small); }
+.gantt__track { position: relative; height: 36px; }
+.gantt__bar { position: absolute; top: 6px; height: 24px; background: var(--ink); opacity: .86; border-radius: var(--r-sm); }
+.gantt__bar--now { background: var(--accent); opacity: 1; }
+/* roles: one row per company on the page's 12 columns (subgrid), its roles on a short timeline */
+.ledger { list-style: none; margin: 0; padding: 0; row-gap: 0; }
+.co { display: grid; grid-template-columns: subgrid; row-gap: var(--s-4); padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.co:last-child { border-bottom: 1px solid var(--line); }
+.co__head { grid-column: 1 / span 5; display: grid; row-gap: var(--s-2); align-content: start; }
+.co__name { margin: 0; font-size: var(--t-h3); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.co__head p { margin: 0; }
+.co__head .co__name { color: var(--ink); }
+.co__head .job__icons { margin: var(--s-1) 0 0; }
+.co__roles { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--s-5); align-content: start; }
+.role { position: relative; display: grid; row-gap: var(--s-2); align-content: start; --dot: calc(var(--gutter) / -2 - 5px); }
+.role::before { content: ""; position: absolute; left: var(--dot); top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--muted); }
+.role:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--dot) + 4px); top: calc(0.5em + 15px); bottom: calc(6px - var(--s-5)); width: 1px; background: var(--line); }
+.role.is-now::before { background: var(--action); box-shadow: 0 0 0 4px color-mix(in srgb, var(--action) 22%, transparent); }
+.role__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--s-4); row-gap: var(--s-1); }
+.role h3 { margin: 0; font-size: var(--t-card); font-weight: 500; letter-spacing: -0.01em; }
+.role p { margin: 0; line-height: 1.5; max-width: 80ch; }
+.group > .grid { width: 100%; }
+.job__tags { color: var(--muted); }
+
+/* projects: one repository browser window */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); height: 500px; background: var(--u-bg, #fff); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--line); }
+.repo-bar { display: flex; align-items: center; gap: var(--s-3); height: 48px; padding-inline: var(--s-4); border-bottom: 1px solid var(--line); color: var(--muted); }
+.repo-list { display: flex; flex-direction: column; }
+.repo { display: block; width: 100%; text-align: left; padding: var(--s-4); border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; cursor: pointer; text-decoration: none; transition: background-color var(--dur, .2s) var(--ease, ease); }
+.repo:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.repo[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+.repo__name { display: block; font-weight: 500; font-size: var(--t-body); }
+.repo__meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-1); color: var(--muted); font-size: var(--t-small); }
+.repo__dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: calc(-1 * var(--s-2)); }
+.repo-open { padding: var(--s-6); }
+.repo-open[hidden] { display: none; }
+.repo-open h3 { margin: var(--s-3) 0 var(--s-3); font-size: var(--t-h3); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; max-width: 18em; }
+.repo-open__text { margin: 0 0 var(--s-5); max-width: 36em; line-height: 1.55; }
+.repo-open__arch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0 0 var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.repo-open__arch dt { color: var(--muted); font-size: var(--t-label); }
+.repo-open__arch dd { margin: var(--s-1) 0 0; }
+
+/* writing */
+.posts > li { padding: 0; }
+.posts__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); width: 100%; padding-block: var(--s-4); color: inherit; text-decoration: none; }
+.posts__link > p { grid-column: 1; margin: var(--s-1) 0 0; color: var(--muted); }
+.posts__link > .rows__value { grid-column: 2; grid-row: 1; }
+.posts__all { display: inline-block; margin-top: var(--s-5); }
+
+/* certifications with their real marks */
+.certs > li { grid-template-columns: 32px minmax(0, 1fr) auto; }
+.certs > li > img { grid-row: 1; grid-column: 1; align-self: start; }
+.certs > li > div { grid-column: 2; }
+.certs > li > div > p { margin: var(--s-1) 0 0; color: var(--muted); }
+.certs > li > .rows__value { grid-column: 3; grid-row: 1; }
+
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--line); }
+  .repo-open__arch { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* expertise rows: the area on the left, its tools on the right */
+.rows--cols > li { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: var(--s-5); align-items: baseline; padding-block: var(--s-3); }
+.rows--cols > li > .rows__name { font-weight: 500; }
+.rows--cols > li > .rows__name { grid-column: 1; }
+.rows--cols > li > p { grid-column: 2; grid-row: 1; max-width: none; margin: 0; color: var(--muted); font-size: var(--t-body); line-height: 1.5; }
+
+
+/* projects window */
+.repo-all { display: inline-block; margin: var(--s-4); }
+.repo-open__title { margin: var(--s-3) 0; font-size: var(--t-h3); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; max-width: 18em; }
+
+/* education */
+.edu__visual .panel { --p-h: 560px; height: 560px; }
+
+/* closing: the name set across the wrap */
+.close__word { font-size: clamp(64px, 11.4vw, 164px); }
+@media (max-width: 639px) {
+  .close__word { font-size: 12.4vw; }
+  .hero__code .code-b { display: none; }
+}
+
+@media (max-width: 639px) {
+  .gantt { padding: var(--s-4) var(--s-4) var(--s-7); }
+  .gantt__grid { inset: var(--s-4) var(--s-4) var(--s-4) var(--s-4); }
+  .gantt__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
+  .gantt__year:not(:nth-child(3n+1)) { display: none; }
+  .footer__col a, .footer__col li { overflow-wrap: anywhere; }
+}
+.footer__col a, .footer__col li { overflow-wrap: anywhere; }
+
+/* 320px: the code window's file tab and the fixed-width nav stay inside the screen */
+.ui-code__tab { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hero__code, .hero__code .ui-code { max-width: 100%; min-width: 0; }
+
+@media (max-width: 639px) {
+  .rows--cols > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
+  .rows--cols > li > p { grid-column: 1; grid-row: 2; }
+}
+
+/* every repo panel shares one cell: the window keeps the tallest height, tabs never resize the section */
+.app__pane--open { display: grid; }
+.app__pane--open > .repo-open { grid-area: 1 / 1; }
+.app__pane--open > .repo-open[hidden] { display: block; visibility: hidden; }
+
+/* theme toggle: the menu button's look on a 44px tap area; in the actions on a desktop, beside the menu button below 1024 */
+.theme-switch { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: var(--ink); cursor: pointer; transition: border-color var(--dur, .2s) var(--ease, ease), background-color var(--dur, .2s) var(--ease, ease); }
+.theme-switch:hover { border-color: var(--ink); }
+.theme-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the icon shows the scheme on screen, the hidden text the one a click switches to */
+.theme-switch__moon, .theme-switch__to-light { display: none; }
+html[data-theme="dark"] :is(.theme-switch__sun, .theme-switch__to-dark) { display: none; }
+html[data-theme="dark"] :is(.theme-switch__moon, .theme-switch__to-light) { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) :is(.theme-switch__sun, .theme-switch__to-dark) { display: none; }
+  html:not([data-theme="light"]) :is(.theme-switch__moon, .theme-switch__to-light) { display: block; }
+}
+.theme-switch--bar { display: none; }
+@media (max-width: 1023px) {
+  .nav__actions > .theme-switch { display: none; }
+  .theme-switch--bar { display: inline-grid; }
+  .theme-switch--bar + .nav__toggle { margin-left: 0; }
+}
+@media (max-width: 639px) {
+  :root:has(> body > nav.actionbar) .theme-switch--bar { margin-left: auto; }
+}
+
+/* ---- below 1024: each split section is a column whose picture panel takes what the screen leaves,
+   so every section is exactly its screens (--h on a tablet, --hm on a phone) ---- */
+@media (max-width: 1023px) {
+  :is(#expertise, #writing, #education) > .wrap.grid { display: flex; flex-direction: column; row-gap: var(--head-gap); }
+  :is(.expertise__visual, .writing__visual, .edu__visual) { flex: 1 1 auto; display: flex; min-height: 0; }
+  :is(.expertise__visual, .writing__visual, .edu__visual) > .panel { flex: 1 1 auto; height: auto; min-height: var(--p-min, 320px); }
+  .edu__visual { --p-min: 220px; }
+  #projects .app.ui { height: auto; }
+}
+/* a tablet: the repository window stays two panes side by side */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #projects .app.ui { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  #projects .app > .app__pane + .app__pane { border-top: 0; border-left: 1px solid var(--line); }
+  .closing__links .footer__col { grid-column: auto / span 4; }
+  #expertise .rows--cols > li { padding-block: var(--s-2); }
+  .expertise__visual { --p-min: 260px; }
+}
+/* a phone: the job list carries the career (the chart's rows repeat it), the footer links two by two */
+@media (max-width: 639px) {
+  /* the picture between the heading and its list, so the words run to the section's foot */
+  :is(#expertise, #writing) > .wrap.grid > .span-7 { display: contents; }
+  :is(#expertise, #writing) .section-head { order: 0; }
+  :is(.expertise__visual, .writing__visual) { order: 1; }
+  :is(#expertise, #writing) :is(.rows, .posts__all) { order: 2; }
+  #expertise > .wrap.grid, #writing > .wrap.grid { row-gap: var(--s-6); }
+  /* the chart's name column beside its bar, rows tight */
+  .gantt__row { grid-template-columns: 104px minmax(0, 1fr); column-gap: var(--s-3); }
+  .gantt__grid { left: calc(var(--s-4) + 104px + var(--s-3)); }
+  .gantt__track { height: 28px; }
+  .gantt__bar { top: 6px; height: 16px; }
+  .co { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-5); }
+  .co__head, .co__roles { grid-column: 1 / -1; }
+  .co__roles { padding-left: var(--s-6); }
+  .role { --dot: calc(-1 * var(--s-6)); }
+  .co__head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .co__head .job__icons { grid-row: 1; grid-column: 2; margin: 0; }
+  .hero__elsewhere { display: none; }
+  .edu__visual { --p-min: 210px; }
+  .closing__links .grid > :is(.span-4, .footer__col--site) { display: none; }   /* the name is set large just above; the menu holds the site links */
+}
+.hero__elsewhere { margin: var(--s-5) 0 0; color: var(--muted); font-size: var(--t-small); }
+.hero__elsewhere .link { color: var(--ink); }
+.job__icons { display: inline-flex; gap: var(--s-2); }
+.job__icons img { width: 20px; height: 20px; object-fit: contain; }
+
+/* ---- articles, the article list and 404: a reading page on the same wrap, type and tokens ---- */
+.doc { padding: calc(var(--nav) + var(--s-9)) 0 var(--s-10); }
+.doc--short { min-height: 70svh; }
+.doc__measure { max-width: 720px; }
+.doc__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-8); }
+.doc__head h1 { margin: 0; font-size: var(--t-h1); line-height: 1.05; letter-spacing: var(--display-tracking); font-weight: var(--display-weight); max-width: 18em; }
+.doc__lede { margin: 0; color: var(--muted); max-width: 40em; }
+.doc__back { justify-self: start; }
+.doc__crumbs { display: flex; gap: var(--s-2); color: var(--muted); font-size: var(--t-small); }
+.doc__byline { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-2) 0 0; padding-block: var(--s-4); border-block: 1px solid var(--line); color: var(--muted); }
+.doc__hero { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-lg); margin-bottom: var(--s-8); }
+.doc__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.doc__share { margin: 0; color: var(--muted); }
+
+.tagbar { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-7); }
+.tagbar__btn { min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: var(--ink); font: inherit; font-size: var(--t-small); cursor: pointer; transition: border-color var(--dur, .2s) var(--ease, ease), background-color var(--dur, .2s) var(--ease, ease); }
+.tagbar__btn:hover { border-color: var(--ink); }
+.tagbar__btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.doc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.doc-list > li { border-bottom: 1px solid var(--line); }
+.doc-list__link { display: grid; gap: var(--s-2); padding-block: var(--s-6); color: inherit; text-decoration: none; }
+.doc-list__meta { display: flex; gap: var(--s-5); color: var(--muted); }
+.doc-list__title { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; transition: color var(--dur, .2s) var(--ease, ease); }
+.doc-list__link:hover .doc-list__title { color: var(--action); }
+.doc-list__desc { color: var(--muted); max-width: 44em; line-height: 1.55; }
+.doc-list__tags { margin: 0; color: var(--muted); }
+
+.prose { font-size: 17px; line-height: 1.75; }
+.prose > * + * { margin-top: var(--s-5); }
+.prose :is(h2, h3, h4) { line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; margin-top: var(--s-8); }
+.prose h2 { font-size: var(--t-h3); }
+.prose h3 { font-size: 20px; }
+.prose h4 { font-size: var(--t-lead); }
+.prose :is(p, ul, ol) { margin-bottom: 0; }
+.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose li + li { margin-top: var(--s-2); }
+.prose a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { font-weight: 600; }
+.prose blockquote { margin-inline: 0; padding-left: var(--s-5); border-left: 2px solid var(--accent); color: var(--muted); }
+.prose :not(pre) > code { font-family: var(--font-mono); font-size: .88em; padding: .1em .35em; border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.prose pre { font-family: var(--font-mono); font-size: 14px; line-height: 1.6; padding: var(--s-5); border-radius: var(--r-md); border: 1px solid var(--line); overflow-x: auto; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: var(--s-8); }
+.prose img { max-width: 100%; height: auto; border-radius: var(--r-md); }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--t-small); display: block; overflow-x: auto; }
+.prose :is(th, td) { text-align: left; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); }
+@media (max-width: 639px) { .doc { padding-top: calc(var(--nav) + var(--s-7)); } }
+
+/* ---- sections take their content's height (the owner asked for no blank screens): the hero stays one
+   screen, every later section gets the same padding, so the gap between any two sections is equal ---- */
+:root { --sec-pad: clamp(56px, 6.5vw, 96px); }
+main > :is(section, .section):not(.hero), footer.closing {
+  height: auto; min-height: 0; padding: var(--sec-pad) 0;
+}
+main > :is(section, .section):not(.hero) > .wrap, footer.closing > .wrap { height: auto; }
+main > section:not(.hero) + section:not(.hero) { border-top: 1px solid var(--line); }
+footer.closing { padding-bottom: calc(var(--s-7) + var(--bar)); }
+.expertise__visual .panel, .writing__visual .panel { --p-h: 480px; height: 480px; }
+.edu__visual .panel { --p-h: 360px; height: 360px; }
+@media (max-width: 1023px) {
+  :is(.expertise__visual, .writing__visual, .edu__visual) > .panel { height: var(--p-min, 320px); min-height: 0; flex: 1 1 auto; width: 100%; }
+  .expertise__visual { --p-min: 380px; }
+  .writing__visual { --p-min: 360px; }
+  .edu__visual { --p-min: 240px; }
+}
+/* one heading-to-content gap (the section head's own), the repository window as tall as its list */
+#experience .gantt, #projects .app.ui { margin-top: 0; }
+#projects .app.ui { height: auto; }
+@media (max-width: 639px) { .edu__visual { --p-min: 360px; } }
+
+/* scrollspy: the link of the section on screen takes the kit's current-page underline */
+.nav__link.is-current { color: var(--action); }
+.nav__link.is-current::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+
+/* hero: the face beside the role line */
+.hero__who { display: flex; align-items: center; gap: var(--s-3); }
+.hero__face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1px var(--line); }
+.hero h1 { text-wrap: balance; }
+
+/* the articles mock: the page's words stop short of the "Published" note beside them (it overhangs the
+   page by its width less the doc's 72px gutter), so the note never covers a line */
+.writing__visual .ui-doc__page { padding-right: 156px; }
+@media (max-width: 440px) { .writing__visual .ui-doc__page { padding-right: 172px; } }
+
+/* a cross-fade between the portfolio and the articles where the browser has it; an instant load elsewhere */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media (max-width: 639px) { .hero__face { width: 44px; height: 44px; } }   /* keeps the phone hero inside the first screen */
