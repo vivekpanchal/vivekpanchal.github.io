@@ -1,0 +1,59 @@
+---
+// footer.closing: close-word (the h2, the one button, the name across the wrap) + footer-columns.
+const { base = '' } = Astro.props;
+/* resume PDF on Google Drive (from dev's contact section) */
+const resume = 'https://drive.google.com/file/d/1LRgtobUcutRahsjbtUsRk1HcSNrNTEJn/view?usp=sharing';
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+---
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Talk about Android engineering</h2>
+          <p class="t-lead">Open to senior Android roles. I read every email.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:vivekpanchal64@gmail.com">Email me<Fragment set:html={arrow} /></a>
+          <a class="btn btn--secondary" href={resume} rel="noopener">View my resume</a>
+        </div>
+      </div>
+      <p class="close__word" aria-hidden="true">Vivek Panchal</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href={base ? '/' : '#top'}><span class="mark" data-mark="ring" aria-hidden="true"></span>Vivek Panchal</a>
+          <p class="footer__lede">Senior Android engineer, New Delhi.</p>
+        </div>
+        <div class="span-2 start-7 footer__col footer__col--site">
+          <h3>Site</h3>
+          <ul>
+            <li><a href={`${base}#experience`}>Experience</a></li>
+            <li><a href={`${base}#projects`}>Projects</a></li>
+            <li><a href="/blog/">Articles</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Elsewhere</h3>
+          <ul>
+            <li><a href="https://github.com/vivekpanchal" rel="me noopener">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/vivekpanchal-developer" rel="me noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:vivekpanchal64@gmail.com">vivekpanchal64@gmail.com</a></li>
+            <li><a href={resume} rel="noopener">Resume (PDF)</a></li>
+            <li>New Delhi, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Vivek Panchal</span>
+      </div>
+    </div>
+  </div>
+</footer>
